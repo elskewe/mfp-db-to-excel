@@ -15,7 +15,7 @@ NUTRIENTS_MAP = {
 }
 
 
-def read(path: Path) -> pd.DataFrame:
+def read_food(path: Path) -> pd.DataFrame:
     con = sqlite3.connect(path)
     data = pd.read_sql(
         """SELECT

@@ -9,4 +9,4 @@ from mfp_db_to_excel import database
 @click.argument("db", type=click.Path(exists=True))
 @click.argument("excel", type=click.Path(exists=True))
 def cli(db, excel):
-    db_data = database.read(Path(db))
+    food_data = database.read_food(Path(db))
