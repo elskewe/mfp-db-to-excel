@@ -51,10 +51,13 @@ def read_food(path: Path) -> pd.DataFrame:
     result = entries.merge(nutrients, on="id", how="left").rename(columns=NUTRIENTS_MAP)
 
     # calculate nutrients for actual quantities
-    nutrient_cols = [c for c in result.columns if isinstance(c, str) and c.startswith("nutrient_")]
+    nutrient_cols = nutrients_columns(result.columns)
     result[nutrient_cols]= result[nutrient_cols].mul(result["quantity"], axis=0)
 
     return result
+
+def nutrients_columns(columns: pd.Index):
+    return [c for c in columns if isinstance(c, str) and c.startswith("nutrient_")]
 
 def read_activities(path: Path) -> pd.DataFrame:
     con = sqlite3.connect(path)
