@@ -55,3 +55,7 @@ def read_food(path: Path) -> pd.DataFrame:
     result[nutrient_cols]= result[nutrient_cols].mul(result["quantity"], axis=0)
 
     return result
+
+def read_activities(path: Path) -> pd.DataFrame:
+    con = sqlite3.connect(path)
+    return pd.read_sql("SELECT entry_date, calories FROM exercise_entries", con)
