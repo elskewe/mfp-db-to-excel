@@ -87,4 +87,5 @@ def read_weight(path: Path) -> pd.DataFrame:
     ).set_index("entry_date")
 
     result["weight"] *= LBS_TO_KG
+    result["weight"] = result["weight"].round(2)
     return result
