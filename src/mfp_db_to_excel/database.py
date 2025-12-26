@@ -1,8 +1,8 @@
 import sqlite3
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
-
 
 NUTRIENTS_MAP = {
     0: "nutrient_calories_kcal",
@@ -52,6 +52,7 @@ def read_food(path: Path) -> pd.DataFrame:
 
     # calculate nutrients for actual quantities
     nutrient_cols = nutrients_columns(result.columns)
+    result[nutrient_cols] = result[nutrient_cols].replace(-1, np.nan)  # -1 denotes missing data for this food item
     result[nutrient_cols]= result[nutrient_cols].mul(result["quantity"], axis=0)
 
     return result
