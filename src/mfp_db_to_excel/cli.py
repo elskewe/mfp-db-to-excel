@@ -14,3 +14,5 @@ def cli(db, excel):
 
     activities_data = database.read_activities(Path(db))
     aggregated_activities_data = activities_data.groupby("entry_date", as_index=False)["calories"].sum()
+
+    weight_data = database.read_weight(Path(db))

@@ -1,8 +1,13 @@
 import sqlite3
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 import pandas as pd
+import pint
+
+ureg = pint.UnitRegistry()
+LBS_TO_KG = cast(pint.Quantity, 1 * ureg.lbs).to(ureg.kg).magnitude
 
 NUTRIENTS_MAP = {
     0: "nutrient_calories_kcal",
@@ -70,3 +75,16 @@ def nutrients_columns(columns: pd.Index):
 def read_activities(path: Path) -> pd.DataFrame:
     con = sqlite3.connect(path)
     return pd.read_sql("SELECT entry_date, calories FROM exercise_entries", con)
+
+def read_weight(path: Path) -> pd.DataFrame:
+    con = sqlite3.connect(path)
+    result = pd.read_sql(
+        """SELECT entry_date, value
+           FROM measurements m
+           INNER JOIN measurement_types t ON m.measurement_type_id = t.position
+           WHERE description = 'Weight'""",
+        con
+    )
+
+    result["value"] *= LBS_TO_KG
+    return result
