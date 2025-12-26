@@ -79,12 +79,12 @@ def read_activities(path: Path) -> pd.DataFrame:
 def read_weight(path: Path) -> pd.DataFrame:
     con = sqlite3.connect(path)
     result = pd.read_sql(
-        """SELECT entry_date, value
+        """SELECT entry_date, value as weight
            FROM measurements m
            INNER JOIN measurement_types t ON m.measurement_type_id = t.position
            WHERE description = 'Weight'""",
         con
     ).set_index("entry_date")
 
-    result["value"] *= LBS_TO_KG
+    result["weight"] *= LBS_TO_KG
     return result
