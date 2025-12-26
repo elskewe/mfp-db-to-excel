@@ -18,3 +18,4 @@ def cli(db, excel):
     weight_data = database.read_weight(Path(db))
 
     merged_data = process.merge_data(aggregated_food_data, aggregated_activities_data, weight_data)
+    merged_data = process.interpolate_weight(merged_data)

@@ -8,3 +8,6 @@ def merge_data(food: pd.DataFrame, activities: pd.DataFrame, weight: pd.DataFram
     result.index = pd.DatetimeIndex(result.index)
     return result
 
+def interpolate_weight(data: pd.DataFrame) -> pd.DataFrame:
+    data["weight"] = data["weight"].interpolate(method="time")
+    return data
