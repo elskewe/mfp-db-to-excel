@@ -4,6 +4,17 @@ from pathlib import Path
 import pandas as pd
 
 
+NUTRIENTS_MAP = {
+    0: "nutrient_calories_kcal",
+    1: "nutrient_total_fat_g",
+    2: "nutrient_saturated_fat_g",
+    7: "nutrient_sodium_mg",
+    9: "nutrient_total_carbohydrate_g",
+    11: "nutrient_sugars_g",
+    12: "nutrient_protein_g"
+}
+
+
 def read(path: Path) -> pd.DataFrame:
     con = sqlite3.connect(path)
     data = pd.read_sql(
@@ -37,6 +48,6 @@ def read(path: Path) -> pd.DataFrame:
         con
     )
 
-    result = entries.merge(nutrients, on="id", how="left")
+    result = entries.merge(nutrients, on="id", how="left").rename(columns=NUTRIENTS_MAP)
 
     return result
