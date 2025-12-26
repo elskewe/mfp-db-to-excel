@@ -84,7 +84,7 @@ def read_weight(path: Path) -> pd.DataFrame:
            INNER JOIN measurement_types t ON m.measurement_type_id = t.position
            WHERE description = 'Weight'""",
         con
-    )
+    ).set_index("entry_date")
 
     result["value"] *= LBS_TO_KG
     return result
