@@ -50,4 +50,8 @@ def read(path: Path) -> pd.DataFrame:
 
     result = entries.merge(nutrients, on="id", how="left").rename(columns=NUTRIENTS_MAP)
 
+    # calculate nutrients for actual quantities
+    nutrient_cols = [c for c in result.columns if isinstance(c, str) and c.startswith("nutrient_")]
+    result[nutrient_cols]= result[nutrient_cols].mul(result["quantity"], axis=0)
+
     return result
