@@ -10,4 +10,7 @@ from mfp_db_to_excel import database
 @click.argument("excel", type=click.Path(exists=True))
 def cli(db, excel):
     food_data = database.read_food(Path(db))
+    aggregated_food_data = food_data.groupby("entry_date", as_index=False)[database.nutrients_columns(food_data.columns)].sum()
+
     activities_data = database.read_activities(Path(db))
+    aggregated_activities_data = activities_data.groupby("entry_date", as_index=False)["calories"].sum()
