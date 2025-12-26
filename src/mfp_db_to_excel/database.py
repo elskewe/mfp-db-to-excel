@@ -40,11 +40,13 @@ def read_food(path: Path) -> pd.DataFrame:
                e.food_id,
                e.entry_date,
                e.quantity,
+               p.gram_weight,
                f.description,
                f.brand,
                f.food_grams
            FROM food_entries e
-           JOIN foods f ON e.food_id = f.id""",
+           JOIN foods f ON e.food_id = f.id
+           JOIN food_portions p on (e.food_id=p.food_id AND e.weight_index=p.weight_index)""",
         con
     )
 
@@ -53,6 +55,11 @@ def read_food(path: Path) -> pd.DataFrame:
     # calculate nutrients for actual quantities
     nutrient_cols = nutrients_columns(result.columns)
     result[nutrient_cols] = result[nutrient_cols].replace(-1, np.nan)  # -1 denotes missing data for this food item
+    # The quantity is in some unit which when scaled by `gram_weight` (which is actually the
+    # multiplier of this unit from the base serving and not in the unit grams) and then divided by
+    # `food_grams` (no idea what this is supposed to be, but it's rather rare that this value is
+    # !=1, what a mess) is the same as the nutrients
+    result["quantity"] = result["quantity"].mul(result["gram_weight"], axis=0).div(result["food_grams"], axis=0)
     result[nutrient_cols]= result[nutrient_cols].mul(result["quantity"], axis=0)
 
     return result
