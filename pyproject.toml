@@ -1,7 +1,7 @@
 [project]
 name = "mfp-db-to-excel"
 version = "0.1.0"
-description = "Add your description here"
+description = "Converts a MFP sqlite db to an Excel file"
 readme = "README.md"
 authors = [
     { name = "Elias Weber", email = "elske.we@gmail.com" }
