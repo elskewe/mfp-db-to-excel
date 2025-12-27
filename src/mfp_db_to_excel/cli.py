@@ -2,7 +2,7 @@ from pathlib import Path
 
 import click
 
-from mfp_db_to_excel import database, process
+from mfp_db_to_excel import database, process, excel as exc
 
 
 @click.command(help="Read the MFP DB `db` and writes the converted data to `excel`")
@@ -19,3 +19,5 @@ def cli(db, excel):
 
     merged_data = process.merge_data(aggregated_food_data, aggregated_activities_data, weight_data)
     merged_data = process.interpolate_weight(merged_data)
+
+    exc.write(Path(excel), merged_data)

@@ -11,7 +11,7 @@
             "program": "main.py", //"${file}",
             "console": "integratedTerminal",
             //"args": "${command:pickArgs}"
-            "args": ["../myfitnesspal_20241222.db", "../mfp6v8.xlsm"]
+            "args": ["../myfitnesspal_20241222.db", "../mfp_out.xlsx"]
         }
     ]
 }
